@@ -837,7 +837,7 @@ async function viewSearch(){
   const q=view.q;
   loading("খোঁজা হচ্ছে…");
   let idx;
-  try{idx=await loadJSON("data/search-index.json")}catch(e){return setHTML(`<div class="empty"><p>সার্চ লোড হয়নি।</p></div>`)}
+  try{const parts=await Promise.all([1,2,3].map(i=>loadJSON(`data/search-index-${i}.json`)));idx=parts.flat()}catch(e){return setHTML(`<div class="empty"><p>সার্চ লোড হয়নি।</p></div>`)}
   const needle=q.toLowerCase();
   const hits=idx.filter(r=>r[3].toLowerCase().includes(needle)||r[4].includes(q)||r[5].includes(q));
   setHTML(`${backBtn()}<h1>সার্চ: ${esc(q)}</h1>
